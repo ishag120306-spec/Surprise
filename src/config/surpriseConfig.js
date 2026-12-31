@@ -39,9 +39,8 @@ export const SURPRISE_CONFIG = {
         src: '/audio/tuu.mp3',
         title: 'Tuu',
         artist: 'Harrdy Sandhu',
-        // Spotify app se Share -> Copy Link karke track ID yahan paste karo!
-        spotifyTrackId: '',
-        spotifyUrl: 'https://open.spotify.com/search/Tuu%20Harrdy%20Sandhu',
+        spotifyTrackId: '0EAnqEVLCcbRj3TXa6UC0K',
+        spotifyUrl: 'https://open.spotify.com/track/0EAnqEVLCcbRj3TXa6UC0K',
       },
     ],
     ambientTrackTitle: 'Midnight Starlight (Ambient)',
