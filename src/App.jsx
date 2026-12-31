@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { SURPRISE_CONFIG } from './config/surpriseConfig';
 import CelestialCanvas from './components/CelestialCanvas';
@@ -19,6 +19,7 @@ export default function App() {
   const [lanternTrigger, setLanternTrigger] = useState(null);
   const [fireworkTrigger, setFireworkTrigger] = useState(null);
   const [uiHidden, setUiHidden] = useState(false);
+  const musicPlayerRef = useRef(null);
 
   const handleUnlockMidnight = useCallback(() => {
     setMidnightUnlocked(true);
@@ -26,11 +27,16 @@ export default function App() {
     setWarpSignal((w) => w + 1);
   }, []);
 
+  const handleStartAudio = useCallback(() => {
+    musicPlayerRef.current?.startAutoPlay?.();
+  }, []);
+
   const handleOpenSurprise = useCallback(() => {
     setWarpSignal((w) => w + 1);
     setSceneIndex(1);
     setMorphShape('heart');
     setUiHidden(false);
+    musicPlayerRef.current?.startAutoPlay?.();
   }, []);
 
   const handleSelectScene = useCallback((idx) => {
@@ -80,8 +86,9 @@ export default function App() {
         uiHidden={uiHidden}
       />
 
-      {/* Direct Spotify mini-player (Alfaaz + Tuu) — auto-opens when entering Scene 1 */}
+      {/* Auto-looping MP3 playlist (Alfaaz <-> Tuu) with Spotify fallback */}
       <SpotifyDrawer
+        ref={musicPlayerRef}
         playlist={SURPRISE_CONFIG.audio.playlist}
         sceneIndex={sceneIndex}
         uiHidden={uiHidden}
@@ -96,6 +103,7 @@ export default function App() {
             forceUnlocked={midnightUnlocked}
             onOpen={handleOpenSurprise}
             onUnlockMidnight={handleUnlockMidnight}
+            onStartAudio={handleStartAudio}
           />
         )}
 

@@ -20,11 +20,14 @@ export const SURPRISE_CONFIG = {
   // Relationship start date (for live "Days Loving You" counter)
   relationshipStartDate: '2024-06-25',
 
-  // Background Soundtrack — Direct Spotify Embeds only!
+  // Background Soundtrack — Auto-Looping Playlist (Alfaaz -> Tuu -> Alfaaz...)
+  // Drop alfaaz.mp3 & tuu.mp3 in public/audio/ for 100% AUTOMATIC playback + looping!
+  // Until MP3 files are added, official Spotify embeds stay ready as fallback.
   audio: {
     playlist: [
       {
         id: 'alfaaz',
+        src: '/audio/alfaaz.mp3',
         title: 'Alfaaz',
         artist: 'Hamza Malik, Zain Zohaib',
         spotifyTrackId: '0tW2gwaRzFQQrgr2UCO56G',
@@ -32,6 +35,7 @@ export const SURPRISE_CONFIG = {
       },
       {
         id: 'tuu',
+        src: '/audio/tuu.mp3',
         title: 'Tuu',
         artist: 'Harrdy Sandhu',
         spotifyTrackId: '0EAnqEVLCcbRj3TXa6UC0K',

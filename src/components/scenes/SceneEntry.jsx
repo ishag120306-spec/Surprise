@@ -62,6 +62,7 @@ export default function SceneEntry({
   forceUnlocked = false,
   onOpen,
   onUnlockMidnight,
+  onStartAudio,
 }) {
   const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(config.targetDateISO));
   const [secretUnlocked, setSecretUnlocked] = useState(forceUnlocked);
@@ -106,6 +107,8 @@ export default function SceneEntry({
   const handleOpen = () => {
     if (opening) return;
     setOpening(true);
+    // Fire audio inside the direct click gesture for iPhone Safari & Chrome autoplay!
+    onStartAudio?.();
 
     confetti({
       particleCount: 80,
