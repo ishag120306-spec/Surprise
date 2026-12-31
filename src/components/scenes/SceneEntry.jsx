@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Heart, Sparkles } from 'lucide-react';
@@ -67,10 +67,13 @@ export default function SceneEntry({
   const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(config.targetDateISO));
   const [secretUnlocked, setSecretUnlocked] = useState(forceUnlocked);
   const [opening, setOpening] = useState(false);
+  const hasCelebratedRef = useRef(forceUnlocked);
 
   const isUnlocked = timeLeft.done || secretUnlocked || forceUnlocked;
 
   const triggerMidnightCelebration = () => {
+    if (hasCelebratedRef.current) return;
+    hasCelebratedRef.current = true;
     confetti({
       particleCount: 110,
       spread: 100,
@@ -84,17 +87,24 @@ export default function SceneEntry({
   useEffect(() => {
     if (isUnlocked) return undefined;
 
-    const id = window.setInterval(() => {
+    const checkNow = () => {
       const next = getTimeLeft(config.targetDateISO);
-      setTimeLeft((prev) => {
-        if (!prev.done && next.done) {
-          triggerMidnightCelebration();
-        }
-        return next;
-      });
-    }, 500);
+      setTimeLeft(next);
+      if (next.done) {
+        triggerMidnightCelebration();
+      }
+    };
 
-    return () => clearInterval(id);
+    const id = window.setInterval(checkNow, 500);
+    // Also re-check instantly when phone screen wakes up or tab returns to focus
+    document.addEventListener('visibilitychange', checkNow);
+    window.addEventListener('focus', checkNow);
+
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', checkNow);
+      window.removeEventListener('focus', checkNow);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config.targetDateISO, isUnlocked]);
 

@@ -13,9 +13,8 @@ export const SURPRISE_CONFIG = {
   yearFrom: 2026,
   yearTo: 2027,
 
-  // Target midnight time (local timezone)
-  // Default: 1 Jan 2027, 12:00:00 AM
-  targetDateISO: '2027-01-01T00:00:00',
+  // Target midnight time — exact 12:00:00 AM IST (1 Jan 2027)
+  targetDateISO: '2027-01-01T00:00:00+05:30',
 
   // Relationship start date (for live "Days Loving You" counter)
   relationshipStartDate: '2024-06-25',
