@@ -148,7 +148,7 @@ export default function ScratchCard({ coupon, onRevealed }) {
   return (
     <div
       ref={containerRef}
-      className="relative h-44 rounded-2xl overflow-hidden border border-[#f4c97a]/30 bg-gradient-to-br from-[#231838] via-[#141126] to-[#261428] shadow-[0_14px_35px_rgba(0,0,0,0.4)] select-none"
+      className="relative min-h-[172px] h-44 rounded-2xl overflow-hidden border border-[#f4c97a]/30 bg-gradient-to-br from-[#231838] via-[#141126] to-[#261428] shadow-[0_14px_35px_rgba(0,0,0,0.4)] select-none"
     >
       {/* Revealed reward layer */}
       <div className="absolute inset-0 p-5 flex flex-col justify-between">

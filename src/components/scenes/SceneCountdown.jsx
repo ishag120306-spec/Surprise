@@ -79,14 +79,14 @@ export default function SceneCountdown({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -24 }}
       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className="relative z-10 min-h-[100dvh] w-full flex flex-col items-center justify-between px-5 pt-24 pb-10 text-center"
+      className="relative z-10 min-h-[100dvh] w-full flex flex-col items-center justify-between px-4 sm:px-5 pt-20 pb-24 sm:pt-24 sm:pb-12 text-center overflow-x-hidden"
     >
       {/* Top headline area — leaves center open so the 3D particle heart shines! */}
       <div className="max-w-2xl mx-auto">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#f4c97a]"
+          className="text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[#f4c97a]"
         >
           {isCelebrating
             ? config.countdownScene.celebrationEyebrow
@@ -98,7 +98,7 @@ export default function SceneCountdown({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mt-2 font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.06] text-gold-gradient"
+          className="mt-2 font-display text-[34px] sm:text-6xl font-semibold tracking-tight leading-[1.06] text-gold-gradient"
         >
           {isCelebrating
             ? config.countdownScene.celebrationTitle
@@ -107,7 +107,7 @@ export default function SceneCountdown({
       </div>
 
       {/* Transparent spacer showcasing the beating 3D Heart / "2027" sculpture */}
-      <div className="my-auto h-[230px] sm:h-[290px] w-full pointer-events-none flex items-end justify-center">
+      <div className="flex-1 min-h-[175px] sm:min-h-[250px] max-h-[320px] w-full pointer-events-none flex items-end justify-center py-3">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

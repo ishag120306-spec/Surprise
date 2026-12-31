@@ -61,7 +61,7 @@ export default function SceneFinale({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8 }}
       onClick={handleBackgroundTap}
-      className="relative z-10 min-h-[100dvh] w-full flex flex-col items-center justify-between px-5 pt-24 pb-10 text-center cursor-crosshair"
+      className="relative z-10 min-h-[100dvh] w-full flex flex-col items-center justify-between px-4 sm:px-5 pt-20 pb-24 sm:pt-24 sm:pb-12 text-center cursor-crosshair overflow-x-hidden"
     >
       {/* Toggle UI button so he can admire pure 3D fireworks */}
       <button
@@ -70,10 +70,11 @@ export default function SceneFinale({
           e.stopPropagation();
           onToggleUiHidden();
         }}
-        className="fixed bottom-5 right-5 z-40 glass-panel rounded-full px-3.5 py-2 text-xs text-[#ffe6b3] flex items-center gap-1.5 hover:border-[#f4c97a]/50 transition cursor-pointer"
+        className="fixed safe-bottom right-3 sm:right-5 z-40 glass-panel rounded-full px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs text-[#ffe6b3] flex items-center gap-1.5 hover:border-[#f4c97a]/50 transition cursor-pointer whitespace-nowrap"
       >
         {uiHidden ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-        <span>{uiHidden ? 'Show UI' : 'Fireworks Only'}</span>
+        <span className="sm:hidden">{uiHidden ? 'Show UI' : 'Fireworks'}</span>
+        <span className="hidden sm:inline">{uiHidden ? 'Show UI' : 'Fireworks Only'}</span>
       </button>
 
       <AnimatePresence>
@@ -86,14 +87,14 @@ export default function SceneFinale({
               exit={{ opacity: 0, y: -16 }}
               className="max-w-3xl mx-auto pointer-events-none"
             >
-              <p className="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#f4c97a]">
+              <p className="inline-flex items-center gap-2 text-[10px] sm:text-xs uppercase tracking-[0.24em] text-[#f4c97a]">
                 <Sparkles className="w-3.5 h-3.5" />
                 {config.finale.eyebrow}
               </p>
-              <h2 className="mt-2 font-display text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.04] text-gold-gradient drop-shadow-[0_4px_30px_rgba(244,201,122,0.28)]">
+              <h2 className="mt-2 font-display text-[38px] sm:text-7xl font-semibold tracking-tight leading-[1.06] text-gold-gradient drop-shadow-[0_4px_30px_rgba(244,201,122,0.28)]">
                 {config.finale.headline}
               </h2>
-              <p className="mt-3 max-w-xl mx-auto text-sm sm:text-base text-[#e3dced] leading-relaxed">
+              <p className="mt-3 max-w-xl mx-auto text-[13.5px] sm:text-base text-[#e3dced] leading-relaxed">
                 {config.finale.subtext}
               </p>
             </motion.div>
@@ -103,7 +104,7 @@ export default function SceneFinale({
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.92 }}
-              className="my-8 w-full max-w-md mx-auto"
+              className="my-6 sm:my-8 w-full max-w-md mx-auto"
             >
               <div className="glass-panel-warm rounded-3xl p-6 sm:p-7 relative">
                 <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#f4c97a]">

@@ -16,24 +16,26 @@ export default function FloatingHud({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -18 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 inset-x-0 z-40 px-4 pt-4 sm:px-6 sm:pt-5 pointer-events-none"
+      className="fixed top-0 inset-x-0 z-40 px-2.5 pt-3 sm:px-6 sm:pt-5 pointer-events-none"
     >
-      <div className="mx-auto max-w-6xl flex items-center justify-between gap-2 sm:gap-3">
-        {/* Brand chip */}
+      <div className="mx-auto max-w-6xl flex items-center justify-between gap-2">
+        {/* Brand chip — icon-only on tiny phones for clean breathing room */}
         <button
           type="button"
           onClick={() => onSelectScene(0)}
-          className="pointer-events-auto glass-panel rounded-full px-3 sm:px-3.5 py-2 flex items-center gap-2 text-xs sm:text-sm tracking-wide text-[#ffe8c2] hover:border-[#f4c97a]/45 transition cursor-pointer shrink-0"
+          className="pointer-events-auto glass-panel rounded-full h-9 w-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 flex items-center justify-center gap-2 text-xs sm:text-sm tracking-wide text-[#ffe8c2] hover:border-[#f4c97a]/45 transition cursor-pointer shrink-0"
           aria-label="Back to opening"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#f4c97a]" />
-          <span className="font-display italic text-base leading-none">2027</span>
+          <span className="hidden sm:inline font-display italic text-base leading-none">
+            2027
+          </span>
         </button>
 
         {/* Chapter navigation pills */}
         <nav
           aria-label="Surprise chapters"
-          className="pointer-events-auto glass-panel rounded-full px-1.5 sm:px-2 py-1.5 flex items-center gap-0.5 sm:gap-1"
+          className="pointer-events-auto glass-panel rounded-full px-1 py-1 sm:px-2 sm:py-1.5 flex items-center gap-0.5 sm:gap-1 max-w-[calc(100vw-60px)] overflow-x-auto"
         >
           {SCENE_LABELS.slice(1).map((label, idx) => {
             const target = idx + 1;
@@ -43,8 +45,8 @@ export default function FloatingHud({
                 key={label}
                 type="button"
                 onClick={() => onSelectScene(target)}
-                className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition cursor-pointer ${
-                  active ? 'text-[#160d1f]' : 'text-[#d8d1e8]/80 hover:text-white'
+                className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 ${
+                  active ? 'text-[#160d1f]' : 'text-[#d8d1e8]/85 hover:text-white'
                 }`}
               >
                 {active && (

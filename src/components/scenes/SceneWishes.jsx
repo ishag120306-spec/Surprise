@@ -66,9 +66,9 @@ export default function SceneWishes({
   };
 
   const tabs = [
-    { id: 'letter', label: 'Love Letter', icon: Feather },
-    { id: 'coupons', label: '2027 Promises', icon: Gift },
-    { id: 'lantern', label: 'Sky Lantern', icon: Flame },
+    { id: 'letter', label: 'Love Letter', shortLabel: 'Letter', icon: Feather },
+    { id: 'coupons', label: '2027 Promises', shortLabel: 'Promises', icon: Gift },
+    { id: 'lantern', label: 'Sky Lantern', shortLabel: 'Lantern', icon: Flame },
   ];
 
   return (
@@ -78,22 +78,22 @@ export default function SceneWishes({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -24 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative z-10 min-h-[100dvh] w-full overflow-y-auto px-5 pt-24 pb-16"
+      className="relative z-10 min-h-[100dvh] w-full overflow-x-hidden px-4 sm:px-5 pt-20 pb-28 sm:pt-24 sm:pb-20"
     >
       <div className="mx-auto max-w-4xl">
         {/* Heading */}
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#f4c97a]">
+          <p className="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-[#f4c97a]">
             From My Heart To Yours
           </p>
-          <h2 className="mt-2 font-display text-4xl sm:text-6xl font-semibold text-gold-gradient leading-tight">
-            Words, Promises & Sky Wishes
+          <h2 className="mt-2 font-display text-[34px] sm:text-6xl font-semibold text-gold-gradient leading-tight">
+            Words, Promises &amp; Sky Wishes
           </h2>
         </div>
 
-        {/* Sanctuary Tabs */}
-        <div className="mt-8 flex justify-center">
-          <div className="glass-panel rounded-full p-1.5 inline-flex flex-wrap justify-center gap-1">
+        {/* Sanctuary Tabs — always one balanced row on mobile */}
+        <div className="mt-7 sm:mt-8 flex justify-center">
+          <div className="glass-panel rounded-full p-1 inline-flex items-center justify-center gap-0.5 sm:gap-1 max-w-full">
             {tabs.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -102,7 +102,7 @@ export default function SceneWishes({
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`relative px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 transition cursor-pointer ${
+                  className={`relative px-3.5 sm:px-5 py-2 rounded-full text-[11px] sm:text-sm font-medium flex items-center gap-1.5 sm:gap-2 transition cursor-pointer whitespace-nowrap ${
                     active ? 'text-[#160d1f]' : 'text-[#d9d0e8] hover:text-white'
                   }`}
                 >
@@ -113,8 +113,9 @@ export default function SceneWishes({
                       className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f4c97a] to-[#ff9eb5] shadow-[0_0_22px_rgba(244,201,122,0.4)]"
                     />
                   )}
-                  <Icon className="w-4 h-4 relative z-10" />
-                  <span className="relative z-10">{item.label}</span>
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10 shrink-0" />
+                  <span className="relative z-10 sm:hidden">{item.shortLabel}</span>
+                  <span className="relative z-10 hidden sm:inline">{item.label}</span>
                 </button>
               );
             })}
@@ -131,7 +132,7 @@ export default function SceneWishes({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45 }}
-                className="glass-panel-warm rounded-3xl p-6 sm:p-10 relative overflow-hidden"
+                className="glass-panel-warm rounded-3xl p-5 sm:p-10 relative overflow-hidden"
               >
                 <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#f4c97a]/20">
                   <span className="font-script text-2xl sm:text-3xl text-[#ffe6b3]">
@@ -292,7 +293,7 @@ export default function SceneWishes({
                       {wishes.map((w) => (
                         <div
                           key={w.id}
-                          className="rounded-full bg-[#ffb35c]/12 border border-[#f4c97a]/30 px-3.5 py-1.5 text-xs text-[#ffe8be]"
+                          className="rounded-2xl bg-[#ffb35c]/12 border border-[#f4c97a]/30 px-3.5 py-1.5 text-xs text-[#ffe8be] max-w-full break-words"
                         >
                           🏮 {w.text}
                         </div>

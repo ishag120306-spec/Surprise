@@ -154,33 +154,33 @@ export default function SceneEntry({
             </div>
 
             {/* Editorial headline */}
-            <h1 className="mt-6 font-display text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.05] text-gold-gradient">
+            <h1 className="mt-5 sm:mt-6 font-display text-[36px] sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.06] text-gold-gradient">
               {config.intro.lockedHeadline}
             </h1>
 
-            <p className="mt-4 max-w-md text-sm sm:text-base text-[#d5cde5] leading-relaxed">
+            <p className="mt-3.5 sm:mt-4 max-w-md text-[13.5px] sm:text-base text-[#d5cde5] leading-relaxed px-1">
               {config.intro.lockedSubtext}
             </p>
 
             {/* Pure Live Countdown Glass Card */}
-            <div className="mt-10 w-full max-w-xl glass-panel-warm rounded-3xl px-5 py-7 sm:px-9 sm:py-9 relative overflow-hidden">
+            <div className="mt-8 sm:mt-10 w-full max-w-xl glass-panel-warm rounded-3xl px-3.5 py-6 sm:px-9 sm:py-9 relative overflow-hidden">
               <div
                 className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-40 rounded-full bg-[#f4c97a]/15 blur-3xl"
                 aria-hidden="true"
               />
-              <div className="relative flex items-center justify-center gap-2.5 sm:gap-5">
+              <div className="relative flex items-center justify-center gap-1.5 sm:gap-5">
                 {units.map((u, idx) => (
-                  <div key={u.label} className="flex items-center gap-2.5 sm:gap-5">
-                    <div className="min-w-[64px] sm:min-w-[92px]">
-                      <div className="font-display text-5xl sm:text-7xl font-semibold text-[#fff6e2] tabular-nums leading-none drop-shadow-[0_4px_20px_rgba(244,201,122,0.22)]">
+                  <div key={u.label} className="flex items-center gap-1.5 sm:gap-5">
+                    <div className="min-w-[56px] sm:min-w-[92px]">
+                      <div className="font-display text-[42px] sm:text-7xl font-semibold text-[#fff6e2] tabular-nums leading-none drop-shadow-[0_4px_20px_rgba(244,201,122,0.22)]">
                         {u.value}
                       </div>
-                      <div className="mt-2.5 text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[#cfc6df]">
+                      <div className="mt-2 text-[9px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#cfc6df]">
                         {u.label}
                       </div>
                     </div>
                     {idx < units.length - 1 && (
-                      <span className="font-display text-3xl sm:text-5xl text-[#f4c97a]/70 -mt-5">
+                      <span className="font-display text-2xl sm:text-5xl text-[#f4c97a]/70 -mt-4 sm:-mt-5">
                         :
                       </span>
                     )}
@@ -216,16 +216,16 @@ export default function SceneEntry({
             </div>
 
             {/* Editorial headline */}
-            <h1 className="mt-6 font-display text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.04] max-w-3xl text-gold-gradient">
+            <h1 className="mt-5 sm:mt-6 font-display text-[36px] sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.06] max-w-3xl text-gold-gradient">
               {config.intro.headline}
             </h1>
 
-            <p className="mt-4 max-w-md text-sm sm:text-base text-[#cfc7df] leading-relaxed">
+            <p className="mt-3 sm:mt-4 max-w-md text-[13.5px] sm:text-base text-[#cfc7df] leading-relaxed px-1">
               {config.intro.subtext}
             </p>
 
             {/* Interactive 3D Sealed Envelope */}
-            <div className="mt-10 sm:mt-12 relative flex flex-col items-center">
+            <div className="mt-7 sm:mt-12 relative flex flex-col items-center">
               <div
                 className="absolute -inset-6 rounded-full bg-gradient-to-tr from-[#f4c97a]/18 via-[#ff6b8b]/14 to-transparent blur-2xl pointer-events-none"
                 aria-hidden="true"
@@ -236,7 +236,7 @@ export default function SceneEntry({
                 onClick={handleOpen}
                 whileHover={{ y: -6, rotate: -0.6 }}
                 whileTap={{ scale: 0.97 }}
-                className="group relative w-[290px] sm:w-[360px] h-[195px] sm:h-[225px] rounded-2xl perspective-1200 cursor-pointer focus:outline-none"
+                className="group relative w-[min(86vw,300px)] sm:w-[360px] h-[190px] sm:h-[225px] rounded-2xl perspective-1200 cursor-pointer focus:outline-none"
                 aria-label="Open your New Year surprise envelope"
               >
                 <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#f4c97a]/40 bg-gradient-to-br from-[#23193b] via-[#17122b] to-[#2c152d] shadow-[0_28px_70px_rgba(0,0,0,0.62),0_0_45px_rgba(244,201,122,0.14)]">

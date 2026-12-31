@@ -13,11 +13,12 @@ function computeDaysTogether(dateISO) {
 function PolaroidCard({ memory, index }) {
   const [flipped, setFlipped] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const subtleRotation = Math.max(-1.8, Math.min(1.8, memory.rotation * 0.45));
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28, rotate: memory.rotation * 1.4 }}
-      animate={{ opacity: 1, y: 0, rotate: memory.rotation }}
+      initial={{ opacity: 0, y: 24, rotate: subtleRotation }}
+      animate={{ opacity: 1, y: 0, rotate: subtleRotation }}
       whileHover={{ y: -8, rotate: 0, scale: 1.03, zIndex: 20 }}
       transition={{
         delay: 0.08 * index,
@@ -79,7 +80,7 @@ function PolaroidCard({ memory, index }) {
             </p>
           </div>
 
-          <p className="font-script text-2xl leading-snug text-[#f9ebd2]">
+          <p className="font-script text-xl sm:text-2xl leading-snug text-[#f9ebd2]">
             “{memory.caption}”
           </p>
 
@@ -105,24 +106,24 @@ export default function SceneMemories({ config, onNext }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -24 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative z-10 min-h-[100dvh] w-full overflow-y-auto px-5 pt-24 pb-16"
+      className="relative z-10 min-h-[100dvh] w-full overflow-x-hidden px-4 sm:px-5 pt-20 pb-28 sm:pt-24 sm:pb-20"
     >
       <div className="mx-auto max-w-6xl">
         {/* Heading */}
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#f4c97a]">
+          <p className="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-[#f4c97a]">
             Our {config.yearFrom} Wrapped
           </p>
-          <h2 className="mt-2 font-display text-4xl sm:text-6xl font-semibold text-gold-gradient leading-tight">
+          <h2 className="mt-2 font-display text-[34px] sm:text-6xl font-semibold text-gold-gradient leading-tight">
             Moments I Want To Replay Forever
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#cfc6df]">
+          <p className="mt-3 text-[13.5px] sm:text-base text-[#cfc6df]">
             Kisi bhi polaroid pe tap karo — peeche ek chhota sa secret note chhupa hai ✨
           </p>
         </div>
 
         {/* Animated Stats Strip */}
-        <div className="mt-9 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="mt-8 sm:mt-9 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {config.stats.map((stat, idx) => {
             const displayValue =
               stat.value === 'AUTO_DAYS' ? daysTogether.toLocaleString() : stat.value;
@@ -132,23 +133,23 @@ export default function SceneMemories({ config, onNext }) {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.08 * idx }}
-                className="glass-panel rounded-2xl p-4 sm:p-5 text-center"
+                className="glass-panel rounded-2xl p-3.5 sm:p-5 text-center"
               >
-                <div className="font-display text-3xl sm:text-4xl font-semibold text-champagne leading-none">
+                <div className="font-display text-2xl sm:text-4xl font-semibold text-champagne leading-none">
                   {displayValue}
                   {stat.suffix}
                 </div>
-                <div className="mt-2 text-[11px] uppercase tracking-[0.18em] text-[#ffe6b3]">
+                <div className="mt-2 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#ffe6b3]">
                   {stat.label}
                 </div>
-                <div className="mt-1 text-xs text-[#b9b0cb]">{stat.note}</div>
+                <div className="mt-1 text-[11px] sm:text-xs text-[#b9b0cb]">{stat.note}</div>
               </motion.div>
             );
           })}
         </div>
 
         {/* Polaroid Memory Grid */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9 px-2 sm:px-4">
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9 px-3 sm:px-4">
           {config.memories.map((memory, idx) => (
             <PolaroidCard key={memory.id} memory={memory} index={idx} />
           ))}
