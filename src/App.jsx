@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { SURPRISE_CONFIG } from './config/surpriseConfig';
-import { audioEngine } from './utils/audioEngine';
 import CelestialCanvas from './components/CelestialCanvas';
 import SparkleOverlay from './components/SparkleOverlay';
 import FloatingHud from './components/FloatingHud';
@@ -21,84 +20,18 @@ export default function App() {
   const [fireworkTrigger, setFireworkTrigger] = useState(null);
   const [uiHidden, setUiHidden] = useState(false);
 
-  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [trackTitle, setTrackTitle] = useState(SURPRISE_CONFIG.audio.ambientTrackTitle);
-  const [shortTrackTitle, setShortTrackTitle] = useState('');
-  const [trackCount, setTrackCount] = useState(0);
-
-  useEffect(() => {
-    audioEngine.onTrackChange = (info) => {
-      if (!info) return;
-      setTrackTitle(info.title);
-      setShortTrackTitle(info.shortTitle || '');
-      setTrackCount(info.trackCount || 0);
-    };
-    return () => {
-      audioEngine.onTrackChange = null;
-      audioEngine.dispose();
-    };
-  }, []);
-
-  // Open surprise envelope -> trigger star warp + start soft ambient music (or custom MP3)
   const handleUnlockMidnight = useCallback(() => {
     setMidnightUnlocked(true);
     setMorphShape('2027');
     setWarpSignal((w) => w + 1);
-    audioEngine.playSparkle(true);
   }, []);
 
-  const handleOpenSurprise = useCallback(async () => {
+  const handleOpenSurprise = useCallback(() => {
     setWarpSignal((w) => w + 1);
     setSceneIndex(1);
     setMorphShape('heart');
     setUiHidden(false);
-
-    const info = await audioEngine.start(
-      SURPRISE_CONFIG.audio.playlist,
-      SURPRISE_CONFIG.audio.ambientTrackTitle
-    );
-    setIsAudioPlaying(true);
-    setIsMuted(false);
-    setTrackTitle(info.title);
-    setShortTrackTitle(info.shortTitle || '');
-    setTrackCount(info.trackCount || 0);
-    audioEngine.playSparkle(true);
   }, []);
-
-  const handleToggleAudio = useCallback(async () => {
-    if (!isAudioPlaying) {
-      const info = await audioEngine.start(
-        SURPRISE_CONFIG.audio.playlist,
-        SURPRISE_CONFIG.audio.ambientTrackTitle
-      );
-      setIsAudioPlaying(true);
-      setIsMuted(false);
-      setTrackTitle(info.title);
-      setShortTrackTitle(info.shortTitle || '');
-      setTrackCount(info.trackCount || 0);
-      return;
-    }
-    const nextMuted = audioEngine.toggleMute();
-    setIsMuted(nextMuted);
-  }, [isAudioPlaying]);
-
-  const handleNextTrack = useCallback(() => {
-    const info = audioEngine.nextTrack();
-    if (info) {
-      setIsMuted(false);
-      setTrackTitle(info.title);
-      setShortTrackTitle(info.shortTitle || '');
-      setTrackCount(info.trackCount || 0);
-    }
-  }, []);
-
-  const handleMuteAmbient = useCallback(() => {
-    if (isAudioPlaying && !isMuted) {
-      const nextMuted = audioEngine.toggleMute();
-      setIsMuted(nextMuted);
-    }
-  }, [isAudioPlaying, isMuted]);
 
   const handleSelectScene = useCallback((idx) => {
     setUiHidden(false);
@@ -106,7 +39,6 @@ export default function App() {
     if (idx === 1) {
       setMorphShape('heart');
     }
-    audioEngine.playSparkle(false);
   }, []);
 
   const handleReleaseLantern = useCallback((text) => {
@@ -115,14 +47,6 @@ export default function App() {
 
   const handleLaunchFirework = useCallback((x, y) => {
     setFireworkTrigger({ id: Date.now() + Math.random(), x, y });
-  }, []);
-
-  const handleSparkleSound = useCallback((high = false) => {
-    audioEngine.playSparkle(high);
-  }, []);
-
-  const handleFireworkBloom = useCallback(() => {
-    audioEngine.playFireworkBloom();
   }, []);
 
   const handleReplay = useCallback(() => {
@@ -140,7 +64,6 @@ export default function App() {
         warpSignal={warpSignal}
         lanternTrigger={lanternTrigger}
         fireworkTrigger={fireworkTrigger}
-        onFireworkBloom={handleFireworkBloom}
       />
 
       {/* Ambient aurora radial glow & subtle editorial grain */}
@@ -150,26 +73,18 @@ export default function App() {
       {/* Subtle cursor / touch sparkle trails */}
       <SparkleOverlay />
 
-      {/* Floating top navigation & spinning vinyl audio toggle */}
+      {/* Clean floating top chapter navigation */}
       <FloatingHud
         sceneIndex={sceneIndex}
         onSelectScene={handleSelectScene}
-        isAudioPlaying={isAudioPlaying}
-        isMuted={isMuted}
-        trackTitle={trackTitle}
-        shortTrackTitle={shortTrackTitle}
-        hasMultipleTracks={trackCount > 1}
-        onToggleAudio={handleToggleAudio}
-        onNextTrack={handleNextTrack}
         uiHidden={uiHidden}
       />
 
-      {/* Floating Spotify mini-player (Alfaaz + Tuu) */}
+      {/* Direct Spotify mini-player (Alfaaz + Tuu) — auto-opens when entering Scene 1 */}
       <SpotifyDrawer
         playlist={SURPRISE_CONFIG.audio.playlist}
         sceneIndex={sceneIndex}
         uiHidden={uiHidden}
-        onMuteAmbient={handleMuteAmbient}
       />
 
       {/* Animated 5-scene journey */}
@@ -208,7 +123,6 @@ export default function App() {
             key="wishes"
             config={SURPRISE_CONFIG}
             onReleaseLantern={handleReleaseLantern}
-            onSparkleSound={handleSparkleSound}
             onNext={() => handleSelectScene(4)}
           />
         )}
@@ -220,7 +134,6 @@ export default function App() {
             uiHidden={uiHidden}
             onToggleUiHidden={() => setUiHidden((u) => !u)}
             onLaunchFirework={handleLaunchFirework}
-            onSparkleSound={handleSparkleSound}
             onReplay={handleReplay}
           />
         )}

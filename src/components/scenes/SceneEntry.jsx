@@ -350,7 +350,7 @@ export default function SceneEntry({
               </motion.button>
 
               <p className="mt-4 text-[11px] text-[#b9b0cb]/70 tracking-wide">
-                Headphones / sound ON for the full experience ✨
+                Inside: Spotify player with Alfaaz &amp; Tuu 🎧
               </p>
             </div>
           </motion.div>

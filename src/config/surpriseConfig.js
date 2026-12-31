@@ -20,15 +20,11 @@ export const SURPRISE_CONFIG = {
   // Relationship start date (for live "Days Loving You" counter)
   relationshipStartDate: '2024-06-25',
 
-  // Background Playlist (drop your MP3 files in public/audio/)
-  // - public/audio/alfaaz.mp3  (Alfaaz — Hamza Malik, Zain Zohaib)
-  // - public/audio/tuu.mp3     (Tuu — Harrdy Sandhu)
-  // Agar MP3 files abhi nahi hain, toh built-in romantic ambient melody play hogi!
+  // Background Soundtrack — Direct Spotify Embeds only!
   audio: {
     playlist: [
       {
         id: 'alfaaz',
-        src: '/audio/alfaaz.mp3',
         title: 'Alfaaz',
         artist: 'Hamza Malik, Zain Zohaib',
         spotifyTrackId: '0tW2gwaRzFQQrgr2UCO56G',
@@ -36,14 +32,12 @@ export const SURPRISE_CONFIG = {
       },
       {
         id: 'tuu',
-        src: '/audio/tuu.mp3',
         title: 'Tuu',
         artist: 'Harrdy Sandhu',
         spotifyTrackId: '0EAnqEVLCcbRj3TXa6UC0K',
         spotifyUrl: 'https://open.spotify.com/track/0EAnqEVLCcbRj3TXa6UC0K',
       },
     ],
-    ambientTrackTitle: 'Midnight Starlight (Ambient)',
   },
 
   // Opening Countdown Lock & Midnight Envelope Copy (Scene 0)
