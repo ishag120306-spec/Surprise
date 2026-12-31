@@ -118,6 +118,7 @@ export default function CelestialCanvas({
   sceneIndex = 0,
   morphShape = 'heart', // 'heart' | '2027'
   warpSignal = 0,
+  celebrateEntry = false,
   lanternTrigger = null, // { id, text }
   fireworkTrigger = null, // { id, x, y }
   onFireworkBloom,
@@ -126,6 +127,7 @@ export default function CelestialCanvas({
   const stateRef = useRef({
     sceneIndex,
     morphShape,
+    celebrateEntry,
     warpStrength: 0,
     pointerX: 0,
     pointerY: 0,
@@ -145,6 +147,10 @@ export default function CelestialCanvas({
   useEffect(() => {
     stateRef.current.morphShape = morphShape;
   }, [morphShape]);
+
+  useEffect(() => {
+    stateRef.current.celebrateEntry = celebrateEntry;
+  }, [celebrateEntry]);
 
   useEffect(() => {
     onBloomRef.current = onFireworkBloom;
@@ -605,12 +611,12 @@ export default function CelestialCanvas({
         }
       }
 
-      // 5. Auto-choreographed 3D Fireworks in Finale (Scene 4)
-      if (s.sceneIndex === 4) {
+      // 5. Auto-choreographed 3D Fireworks in Finale (Scene 4) AND midnight-unlocked Entry (Scene 0)
+      if (s.sceneIndex === 4 || (s.sceneIndex === 0 && s.celebrateEntry)) {
         nextFireworkTime -= dt;
         if (nextFireworkTime <= 0) {
           spawnFirework();
-          nextFireworkTime = 0.65 + Math.random() * 1.1;
+          nextFireworkTime = s.sceneIndex === 4 ? 0.65 + Math.random() * 1.1 : 1.35 + Math.random() * 1.4;
         }
       }
 

@@ -68,6 +68,7 @@ export default function App() {
         sceneIndex={sceneIndex}
         morphShape={morphShape}
         warpSignal={warpSignal}
+        celebrateEntry={midnightUnlocked}
         lanternTrigger={lanternTrigger}
         fireworkTrigger={fireworkTrigger}
       />

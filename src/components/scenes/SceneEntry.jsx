@@ -74,15 +74,29 @@ export default function SceneEntry({
   const triggerMidnightCelebration = () => {
     if (hasCelebratedRef.current) return;
     hasCelebratedRef.current = true;
-    confetti({
-      particleCount: 110,
-      spread: 100,
-      startVelocity: 40,
-      origin: { x: 0.5, y: 0.48 },
-      colors: ['#f4c97a', '#ff9eb5', '#ff6b8b', '#ffe8be', '#a68aff', '#ffffff'],
-    });
+
+    // Festive double side cannons + center burst!
+    const colors = ['#f4c97a', '#ff9eb5', '#ff6b8b', '#ffe8be', '#a68aff', '#ffffff'];
+    confetti({ particleCount: 95, spread: 95, startVelocity: 42, origin: { x: 0.5, y: 0.45 }, colors });
+    window.setTimeout(() => {
+      confetti({ particleCount: 55, angle: 60, spread: 70, origin: { x: 0.05, y: 0.65 }, colors });
+      confetti({ particleCount: 55, angle: 120, spread: 70, origin: { x: 0.95, y: 0.65 }, colors });
+    }, 280);
+
     onUnlockMidnight?.();
   };
+
+  // If Dhruv opens the link AFTER 12:00 AM, fire the celebration burst immediately on load!
+  useEffect(() => {
+    if (timeLeft.done && !hasCelebratedRef.current) {
+      const t = window.setTimeout(() => {
+        triggerMidnightCelebration();
+      }, 350);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (isUnlocked) return undefined;
@@ -222,14 +236,19 @@ export default function SceneEntry({
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             className="w-full flex flex-col items-center"
           >
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#f4c97a]/35 bg-[#f4c97a]/10 px-4 py-1.5 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#ffe6b3] backdrop-blur-md">
+            {/* Festive Countdown Complete celebration ribbon */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#f4c97a]/45 bg-gradient-to-r from-[#f4c97a]/18 via-[#ff6b8b]/18 to-[#f4c97a]/18 px-4 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#ffe9be] backdrop-blur-md shadow-[0_0_25px_rgba(244,201,122,0.22)]">
               <Sparkles className="w-3.5 h-3.5 text-[#f4c97a]" />
-              <span>{config.intro.eyebrow}</span>
+              <span>00:00:00 • Countdown Complete!</span>
             </div>
 
+            {/* Celebration mini badge */}
+            <p className="mt-3 text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#ffafc5]">
+              It&apos;s Officially 2027 • {config.intro.eyebrow}
+            </p>
+
             {/* Editorial headline */}
-            <h1 className="mt-5 sm:mt-6 font-display text-[36px] sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.06] max-w-3xl text-gold-gradient">
+            <h1 className="mt-3 sm:mt-4 font-display text-[36px] sm:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.06] max-w-3xl text-gold-gradient">
               {config.intro.headline}
             </h1>
 
