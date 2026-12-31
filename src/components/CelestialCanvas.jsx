@@ -257,6 +257,7 @@ export default function CelestialCanvas({
     const SCULPT_COUNT = 2200;
     const heartData = generateHeartPoints(SCULPT_COUNT);
     const textData = generateTextPoints('2027', SCULPT_COUNT);
+    const nameData = generateTextPoints('DHRUV', SCULPT_COUNT);
 
     const sculptPos = new Float32Array(heartData.positions);
     const sculptCol = new Float32Array(heartData.colors);
@@ -531,8 +532,14 @@ export default function CelestialCanvas({
 
       if (sculptMat.opacity > 0.01) {
         sculpture.visible = true;
-        const targetPos = s.morphShape === '2027' ? textData.positions : heartData.positions;
-        const targetCol = s.morphShape === '2027' ? textData.colors : heartData.colors;
+        const targetObj =
+          s.morphShape === '2027'
+            ? textData
+            : s.morphShape === 'dhruv'
+            ? nameData
+            : heartData;
+        const targetPos = targetObj.positions;
+        const targetCol = targetObj.colors;
 
         const pAttr = sculptGeo.getAttribute('position');
         const cAttr = sculptGeo.getAttribute('color');

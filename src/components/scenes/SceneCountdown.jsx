@@ -112,31 +112,42 @@ export default function SceneCountdown({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="pointer-events-auto inline-flex items-center gap-1.5 glass-panel rounded-full p-1"
+          className="pointer-events-auto inline-flex items-center gap-1 sm:gap-1.5 glass-panel rounded-full p-1"
         >
           <button
             type="button"
             onClick={() => onChangeMorph('heart')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
+            className={`px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
               morphShape === 'heart'
                 ? 'bg-gradient-to-r from-[#ff6b8b] to-[#f4c97a] text-[#160d1f]'
                 : 'text-[#d8d1e8] hover:text-white'
             }`}
           >
             <Heart className="w-3.5 h-3.5" />
-            3D Heart
+            <span>Heart</span>
           </button>
           <button
             type="button"
             onClick={() => onChangeMorph('2027')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
+            className={`px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
               morphShape === '2027'
                 ? 'bg-gradient-to-r from-[#f4c97a] to-[#a68aff] text-[#160d1f]'
                 : 'text-[#d8d1e8] hover:text-white'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Morph 2027
+            <span>2027</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeMorph('dhruv')}
+            className={`px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+              morphShape === 'dhruv'
+                ? 'bg-gradient-to-r from-[#ff9eb5] to-[#ffe6b3] text-[#160d1f]'
+                : 'text-[#d8d1e8] hover:text-white'
+            }`}
+          >
+            <span>DHRUV</span>
           </button>
         </motion.div>
       </div>

@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import ScratchCard from '../ScratchCard';
+import BoardingPass from '../BoardingPass';
 
 const WISH_STORAGE_KEY = 'ny2027_released_wishes';
 
@@ -204,6 +205,8 @@ export default function SceneWishes({
                     />
                   ))}
                 </div>
+
+                <BoardingPass config={config} />
               </motion.div>
             )}
 
