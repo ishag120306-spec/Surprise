@@ -149,7 +149,7 @@ export default function SceneWishes({
                   </button>
                 </div>
 
-                <div className="mt-6 space-y-5 text-sm sm:text-[16.5px] leading-[1.85] text-[#f2ebf8]/92 font-light">
+                <div className="mt-6 space-y-5 text-sm sm:text-[16.5px] leading-[1.85] text-[#f2ebf8]/92 font-light break-words">
                   {config.letter.paragraphs.map((p, idx) => (
                     <motion.p
                       key={idx}

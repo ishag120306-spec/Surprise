@@ -6,8 +6,8 @@
 export const SURPRISE_CONFIG = {
   // Names & nicknames
   recipientName: 'Dhruv',
-  recipientNickname: 'Bachha',
-  recipientNicknames: ['Bachha', 'Babu', 'Cutu'],
+  recipientNickname: 'Betu',
+  recipientNicknames: ['Betu', 'Babu', 'Cutu'],
   senderName: 'Sans',
   senderNickname: 'Betu',
   yearFrom: 2026,
@@ -64,10 +64,10 @@ export const SURPRISE_CONFIG = {
     preMidnightTitle: 'Har Second Mere Dhruv Ke Naam',
     preMidnightSubtext:
       '12 bajte hi ye poora aasmaan sirf tumhare liye jagmagaayega, Cutu. Tab tak, iss 3D dil ko touch karke dekho.',
-    celebrationEyebrow: 'Happy New Year 2027, Dhruv',
-    celebrationTitle: 'Naya Saal Mubarak, Mere Bachha',
+    celebrationEyebrow: 'Happy New Year 2027, Mere Cutu',
+    celebrationTitle: 'Naya Saal Mubarak ho Babu',
     celebrationSubtext:
-      '2026 ne mujhe sabse khoobsurat insaan diya — mera Dhruv. Ab 2027 hamara saal hai, jab hum pehli baar milenge aur ye doori hamesha ke liye khatam hogi! ✨',
+      '2024 ne mujhe sabse khoobsurat insaan diya — mera Dhruv. And ab to 2026 ko pure 2.5 saal ho gaye yaar. Ab 2027 hamara saal hai, jab hum pehli baar milenge aur ye doori hamesha ke liye khatam hogi! ✨',
     skipButton: 'Celebrate Now ✨',
     nextButton: 'Our 2026 Wrapped',
   },
@@ -100,7 +100,7 @@ export const SURPRISE_CONFIG = {
       label: 'Favorite Person',
       value: 'DHRUV',
       suffix: '',
-      note: 'Bachha • Babu • Cutu ❤️',
+      note: 'Betu • Babu • Cutu ❤️',
     },
   ],
 
@@ -110,10 +110,10 @@ export const SURPRISE_CONFIG = {
       id: 1,
       image: '/memories/memory-1.jpg',
       date: '25 June 2024 • Our Beginning',
-      title: 'Chhota Bachha & Betu',
+      title: 'Mere Cutu & me',
       place: 'If we had met as kids',
       caption:
-        'Dekho kitne cute lag rahe hain hum dono! Kaash bachpan se hi saath hote — par koi baat nahi, ab poori zindagi saath rehna hai, Babu.',
+        'Dekho kitne cute lag rahe hain hum dono!',
       rotation: -3.2,
       palette: ['#2e1d4a', '#ff7b9c', '#f4c97a'],
       motif: 'spark',
@@ -186,11 +186,12 @@ export const SURPRISE_CONFIG = {
 
   // Heartfelt Love Letter (Scene 3 — Tab 1)
   letter: {
-    salutation: 'Mere Sabse Pyaare Dhruv (Bachha),',
+    salutation: 'Mere Sabse Pyaare Dhruv (Mera Bachha),',
     paragraphs: [
-      'Aaj jab 2026 khatam ho raha hai aur 2027 ki pehli roshni aane wali hai, toh tumhari Sans ka dil bas ek hi naam le raha hai — mera Dhruv, mera Babu, mera Cutu.',
+      'Aaj 2026 khatam ho raha ha or mein tumse bas ye kehna chahti hu I love you bahut bahut saraaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa❤️.',
       'Bhale hi hum abhi tak face-to-face nahi mile hain, par sach kahoon toh jitna sukoon aur apnapan mujhe tumhare saath feel hota hai, utna kisi se nahi hua. Jab tum pyaar se "Sans" ya "Betu" bulaate ho na, mera poora din khil uthta hai.',
-      '2027 ke liye mera sabse bada sapna aur sabse pehla promise yehi hai — iss saal hum pakka pehli baar milenge! Aur jab milenge, toh sabse pehle main tumhe ek bahut lambi, tight hug dungi aur chhodungi hi nahi.',
+      'And tum mera bahut jyada khayal rakhte ho yaar and bahut sara pyar dete ho mereko mein bahut grateful hu ki aap mere life me ho bas ase hi humesha sath rehna no nazar.',
+      '2027 ke liye mera sabse bada sapna aur sabse pehla promise yehi hai — iss saal hum pakka pehli baar milenge! Aur jab milenge, toh sabse pehle main tumhe ek bahut lambi, tight hug dungi aur chhodungi hi nahi. or hum bahut sara sex bhi karenge u know na hehehe',
       'Main promise karti hoon main tumhe khoob saara pyaar dungi aur hamesha tumhara khayal rakhungi, chahe kaisa bhi din ho. Thank you for being mine, Bachha. Happy New Year 2027! ✨',
     ],
     closing: 'Hamesha aur sirf tumhari,',
