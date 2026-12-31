@@ -35,13 +35,18 @@ function PolaroidCard({ memory, index }) {
       >
         {/* Front Polaroid */}
         <div className="absolute inset-0 backface-hidden polaroid-paper rounded-xl p-3 pb-14 flex flex-col">
-          <div className="relative w-full flex-1 rounded-md overflow-hidden bg-[#131024]">
+          <div
+            className="relative w-full flex-1 rounded-md overflow-hidden"
+            style={{ backgroundColor: memory.imgBg || '#131024' }}
+          >
             {!imgError ? (
               <img
                 src={memory.image}
                 alt={memory.title}
                 onError={() => setImgError(true)}
-                className="w-full h-full object-cover"
+                className={`w-full h-full ${
+                  memory.imgFit === 'contain' ? 'object-contain' : 'object-cover'
+                } ${memory.imgPosition || 'object-center'}`}
               />
             ) : (
               <MemoryArt memory={memory} />
