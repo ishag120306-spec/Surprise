@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #050712;
+  --color-midnight: #0c1026;
+  --color-champagne: #f4c97a;
+  --color-champagne-soft: #ffe6b3;
+  --color-rose-glow: #ff6b8b;
+  --color-blush: #ff9eb5;
+  --color-lavender: #a68aff;
+  --color-ivory: #fbf7f0;
+  --color-mist: #c4bdd6;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #050712;
+  --gold: #f4c97a;
+  --rose: #ff6b8b;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #050712;
+  font-family: var(--font-sans);
+}
+
+/* Custom subtle scrollbars inside scrollable scenes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 201, 122, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 201, 122, 0.45);
+}
+
+/* Luxury glass surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  border: 1px solid rgba(255, 232, 194, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-panel-warm {
+  background: linear-gradient(
+    155deg,
+    rgba(244, 201, 122, 0.1) 0%,
+    rgba(16, 14, 34, 0.72) 55%,
+    rgba(255, 107, 139, 0.08) 100%
+  );
+  border: 1px solid rgba(244, 201, 122, 0.28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.52),
+    0 0 40px rgba(244, 201, 122, 0.08),
+    inset 0 1px 0 rgba(255, 236, 196, 0.24);
+}
+
+/* Metallic gold text shimmer */
+.text-gold-gradient {
+  background: linear-gradient(
+    120deg,
+    #fff3d6 0%,
+    #f4c97a 32%,
+    #ff9eb5 66%,
+    #ffe6b3 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerText 7s ease-in-out infinite;
+}
+
+.text-champagne {
+  background: linear-gradient(135deg, #fff6e0 0%, #f4c97a 55%, #d9a152 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmerText {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle aurora backdrop bloom */
+.aurora-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(60% 45% at 15% 20%, rgba(166, 138, 255, 0.14), transparent 70%),
+    radial-gradient(50% 40% at 85% 15%, rgba(255, 107, 139, 0.12), transparent 68%),
+    radial-gradient(55% 45% at 50% 95%, rgba(244, 201, 122, 0.11), transparent 70%);
+}
+
+/* Film grain overlay for editorial richness */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* 3D card perspective helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Soft pulsing vinyl ring */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spinSlow 6s linear infinite;
+}
+
+/* Equalizer bars */
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar-1 {
+  animation: eqBar 0.9s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eqBar 0.7s ease-in-out 0.2s infinite;
+}
+.eq-bar-3 {
+  animation: eqBar 1.05s ease-in-out 0.35s infinite;
+}
+
+/* Envelope pulse ring */
+@keyframes pulseHalo {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+.pulse-halo {
+  animation: pulseHalo 2.6s ease-out infinite;
+}
+
+/* Glow button sheen */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f4c97a 0%, #ff9eb5 55%, #f4c97a 100%);
+  background-size: 200% auto;
+  color: #160d1f;
+  box-shadow:
+    0 12px 35px rgba(244, 201, 122, 0.28),
+    0 0 25px rgba(255, 107, 139, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.5s ease;
+}
+.btn-luxury:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 42px rgba(244, 201, 122, 0.4),
+    0 0 36px rgba(255, 107, 139, 0.32);
+}
+.btn-luxury:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Custom polaroid paper look */
+.polaroid-paper {
+  background: linear-gradient(180deg, #fffdf9 0%, #f7efe3 100%);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.polaroid-back {
+  background: linear-gradient(155deg, #1b1630 0%, #100e22 100%);
+  border: 1px solid rgba(244, 201, 122, 0.35);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.48),
+    0 0 26px rgba(244, 201, 122, 0.08);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .pulse-halo,
+  .text-gold-gradient {
+    animation: none;
+  }
+}
